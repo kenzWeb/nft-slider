@@ -1,10 +1,12 @@
+import { memo } from 'react'
+
 interface ChevronRightIconProps {
 	className?: string
 	width?: number
 	height?: number
 }
 
-export default function ChevronRightIcon({
+export default memo(function ChevronRightIcon({
 	className,
 	width = 24,
 	height = 24
@@ -27,4 +29,4 @@ export default function ChevronRightIcon({
 			/>
 		</svg>
 	)
-}
+})

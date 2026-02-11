@@ -13,7 +13,13 @@ interface NftCardProps {
 	endsAt: number
 }
 
-function CardImage({ image, name }: { image: string; name: string }) {
+const CardImage = memo(function CardImage({
+	image,
+	name
+}: {
+	image: string
+	name: string
+}) {
 	return (
 		<Image
 			src={image}
@@ -23,7 +29,7 @@ function CardImage({ image, name }: { image: string; name: string }) {
 			className={styles.image}
 		/>
 	)
-}
+})
 
 function CardTimer({ endsAt }: { endsAt: number }) {
 	const countdown = useCountdown(endsAt)
@@ -35,7 +41,7 @@ function CardTimer({ endsAt }: { endsAt: number }) {
 	)
 }
 
-function CardBid({ value }: { value: number }) {
+const CardBid = memo(function CardBid({ value }: { value: number }) {
 	return (
 		<div className={styles.bid}>
 			<span className={styles.bidLabel}>Current bid</span>
@@ -45,7 +51,7 @@ function CardBid({ value }: { value: number }) {
 			</div>
 		</div>
 	)
-}
+})
 
 const NftCard = memo(function NftCard({
 	name,

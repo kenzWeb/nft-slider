@@ -1,10 +1,12 @@
+import { memo } from 'react'
+
 interface LogoIconProps {
 	className?: string
 	width?: number
 	height?: number
 }
 
-export default function LogoIcon({
+export default memo(function LogoIcon({
 	className,
 	width = 53,
 	height = 53
@@ -38,4 +40,4 @@ export default function LogoIcon({
 			/>
 		</svg>
 	)
-}
+})

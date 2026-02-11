@@ -1,5 +1,6 @@
 import type { NftApiItem, NftItem, NftState } from '@/types'
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
+import type { RootState } from './store'
 
 const NFT_IMAGES = [
 	'/images/nft-1.png',
@@ -24,26 +25,27 @@ function getRandomImage(): string {
 	return NFT_IMAGES[Math.floor(Math.random() * NFT_IMAGES.length)]
 }
 
-export const fetchNfts = createAsyncThunk<NftItem[], void>(
-	'nft/fetchNfts',
-	async () => {
-		const response = await fetch('https://api.coingecko.com/api/v3/nfts/list')
+export const fetchNfts = createAsyncThunk<
+	NftItem[],
+	void,
+	{ state: RootState }
+>('nft/fetchNfts', async () => {
+	const response = await fetch('https://api.coingecko.com/api/v3/nfts/list')
 
-		if (!response.ok) {
-			throw new Error('Failed to fetch NFTs')
-		}
-
-		const data: NftApiItem[] = await response.json()
-
-		return data.slice(0, 20).map(item => ({
-			id: item.id,
-			name: item.name,
-			image: getRandomImage(),
-			currentBid: generateRandomBid(),
-			endsAt: generateRandomEndTime()
-		}))
+	if (!response.ok) {
+		throw new Error('Failed to fetch NFTs')
 	}
-)
+
+	const data: NftApiItem[] = await response.json()
+
+	return data.slice(0, 20).map(item => ({
+		id: item.id,
+		name: item.name,
+		image: getRandomImage(),
+		currentBid: generateRandomBid(),
+		endsAt: generateRandomEndTime()
+	}))
+})
 
 const initialState: NftState = {
 	items: [],
@@ -71,5 +73,13 @@ const nftSlice = createSlice({
 			})
 	}
 })
+
+const selectNftState = (state: RootState) => state.nft
+
+export const selectNft = createSelector(selectNftState, nft => ({
+	items: nft.items,
+	loading: nft.loading,
+	error: nft.error
+}))
 
 export default nftSlice.reducer

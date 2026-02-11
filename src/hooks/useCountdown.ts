@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 interface CountdownResult {
 	hours: string
@@ -21,18 +21,11 @@ export function useCountdown(targetTimestamp: number): CountdownResult {
 		return () => clearInterval(interval)
 	}, [targetTimestamp])
 
-	const totalSeconds = Math.max(0, Math.floor(timeLeft / 1000))
-	const hours = String(Math.floor(totalSeconds / 3600)).padStart(2, '0')
-	const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(
-		2,
-		'0'
-	)
-	const seconds = String(totalSeconds % 60).padStart(2, '0')
-
-	return {
-		hours,
-		minutes,
-		seconds,
-		formatted: `${hours}h ${minutes}m ${seconds}s`
-	}
+	return useMemo(() => {
+		const totalSeconds = Math.max(0, Math.floor(timeLeft / 1000))
+		const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0')
+		const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0')
+		const s = String(totalSeconds % 60).padStart(2, '0')
+		return { hours: h, minutes: m, seconds: s, formatted: `${h}h ${m}m ${s}s` }
+	}, [timeLeft])
 }

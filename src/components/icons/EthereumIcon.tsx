@@ -1,10 +1,12 @@
+import { memo } from 'react'
+
 interface EthereumIconProps {
 	className?: string
 	width?: number
 	height?: number
 }
 
-export default function EthereumIcon({
+export default memo(function EthereumIcon({
 	className,
 	width = 22,
 	height = 22
@@ -34,4 +36,4 @@ export default function EthereumIcon({
 			/>
 		</svg>
 	)
-}
+})

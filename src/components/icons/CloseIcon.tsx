@@ -1,10 +1,12 @@
+import { memo } from 'react'
+
 interface CloseIconProps {
 	className?: string
 	width?: number
 	height?: number
 }
 
-export default function CloseIcon({
+export default memo(function CloseIcon({
 	className,
 	width = 24,
 	height = 24
@@ -27,4 +29,4 @@ export default function CloseIcon({
 			/>
 		</svg>
 	)
-}
+})

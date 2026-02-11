@@ -10,6 +10,8 @@ import type { NftItem } from '@/types'
 import { type PanInfo, useAnimation, useMotionValue } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+type DragAxis = 'x'
+
 interface SliderDimensions {
 	cardWidth: number
 	gap: number
@@ -46,7 +48,7 @@ export function useSlider(items: NftItem[]) {
 			})
 		}
 		update()
-		window.addEventListener('resize', update)
+		window.addEventListener('resize', update, { passive: true })
 		return () => window.removeEventListener('resize', update)
 	}, [])
 
@@ -140,15 +142,18 @@ export function useSlider(items: NftItem[]) {
 		[currentIndex, cardWidth, items.length, jumpAndSnap, snapToIndex]
 	)
 
-	const trackMotionProps = {
-		style: { x },
-		animate: controls,
-		drag: 'x' as const,
-		dragConstraints: { left: -singleSetWidth * 3, right: 0 },
-		dragElastic: DRAG_ELASTIC,
-		onDragStart: handleDragStart,
-		onDragEnd: handleDragEnd
-	}
+	const trackMotionProps = useMemo(
+		() => ({
+			style: { x },
+			animate: controls,
+			drag: 'x' as DragAxis,
+			dragConstraints: { left: -singleSetWidth * 3, right: 0 },
+			dragElastic: DRAG_ELASTIC,
+			onDragStart: handleDragStart,
+			onDragEnd: handleDragEnd
+		}),
+		[x, controls, singleSetWidth, handleDragStart, handleDragEnd]
+	)
 
 	return {
 		tripleItems,
