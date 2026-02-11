@@ -6,11 +6,13 @@ import styles from './page.module.scss'
 export default function Home() {
 	return (
 		<div className={styles.page}>
-			<Header />
-			<main>
-				<NftSlider />
-			</main>
-			<Footer />
+			<div className={styles.scaleWrapper}>
+				<Header />
+				<main>
+					<NftSlider />
+				</main>
+				<Footer />
+			</div>
 		</div>
 	)
 }

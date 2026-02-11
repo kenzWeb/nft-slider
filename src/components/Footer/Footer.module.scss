@@ -7,7 +7,7 @@
 		padding: 60px 0 0;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		padding: 52px 0 0;
 	}
 }
@@ -26,7 +26,7 @@
 		padding: 0 69px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		padding: 0 24px;
 	}
 }
@@ -36,7 +36,7 @@
 	align-items: center;
 	justify-content: space-between;
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 30px;
@@ -59,7 +59,7 @@
 		height: 46px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		width: 46px;
 		height: 46px;
 	}
@@ -76,7 +76,7 @@
 		font-size: 21px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		font-size: 22px;
 		line-height: 24px;
 	}
@@ -91,7 +91,7 @@
 		gap: 50px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 30px;
@@ -112,7 +112,7 @@
 		line-height: 19.017px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		font-size: 14px;
 		line-height: 18.884px;
 		text-transform: uppercase;
@@ -133,7 +133,7 @@
 		margin-top: 67px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		margin-top: 50px;
 	}
 }
@@ -145,7 +145,7 @@
 		padding: 40px 0;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		padding: 26px 0;
 	}
 }
@@ -162,7 +162,7 @@
 		line-height: 17.778px;
 	}
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		font-size: 14px;
 		line-height: 16px;
 		text-align: center;
@@ -172,7 +172,7 @@
 }
 
 .copyrightDesktop {
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		display: none;
 	}
 }
@@ -180,7 +180,7 @@
 .copyrightMobile {
 	display: none;
 
-	@media (max-width: 375px) {
+	@media (max-width: 767px) {
 		display: inline;
 	}
 }

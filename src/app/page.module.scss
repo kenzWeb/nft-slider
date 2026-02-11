@@ -2,9 +2,13 @@
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+}
 
-	@media (min-width: 2560px) {
-		transform: scale(var(--scale));
+.scaleWrapper {
+	@media (min-width: 1921px) {
+		transform: scale(calc(100vw / 1920));
 		transform-origin: top center;
+		width: 1920px;
+		margin: 0 auto;
 	}
 }

@@ -2,7 +2,7 @@
 
 import NftCard from '@/components/NftCard/NftCard'
 import { fetchNfts } from '@/store/nftSlice'
-import type { RootState, AppDispatch } from '@/store/store'
+import type { AppDispatch, RootState } from '@/store/store'
 import type { NftState } from '@/types'
 import { motion, PanInfo, useAnimation, useMotionValue } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -11,7 +11,9 @@ import styles from './NftSlider.module.scss'
 
 export default function NftSlider() {
 	const dispatch = useDispatch<AppDispatch>()
-	const { items, loading, error } = useSelector((state: RootState) => state.nft as NftState)
+	const { items, loading, error } = useSelector(
+		(state: RootState) => state.nft as NftState
+	)
 	const [cardWidth, setCardWidth] = useState(281)
 	const [gap, setGap] = useState(40)
 	const [visibleCards, setVisibleCards] = useState(5)
@@ -28,7 +30,7 @@ export default function NftSlider() {
 	useEffect(() => {
 		const updateDimensions = () => {
 			const w = window.innerWidth
-			if (w <= 375) {
+			if (w <= 767) {
 				setCardWidth(210)
 				setGap(32)
 				setVisibleCards(1)
