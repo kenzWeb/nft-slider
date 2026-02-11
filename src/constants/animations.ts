@@ -23,3 +23,23 @@ export const sliderSpringTransition = {
 	stiffness: 300,
 	damping: 30
 }
+
+export const mobileMenuMotionProps = {
+	variants: mobileMenuVariants,
+	initial: 'hidden' as const,
+	animate: 'visible' as const,
+	exit: 'exit' as const,
+	transition: mobileMenuTransition
+}
+
+export const getMobileNavLinkMotionProps = (index: number) => ({
+	variants: mobileNavLinkVariants,
+	initial: 'hidden' as const,
+	animate: 'visible' as const,
+	transition: getMobileNavLinkTransition(index)
+})
+
+export const sliderTrackDragProps = {
+	drag: 'x' as const,
+	dragElastic: 0.1
+}

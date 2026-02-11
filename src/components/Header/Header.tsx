@@ -2,10 +2,8 @@
 
 import { CloseIcon, LogoIcon } from '@/components/icons'
 import {
-	getMobileNavLinkTransition,
-	mobileMenuTransition,
-	mobileMenuVariants,
-	mobileNavLinkVariants
+	getMobileNavLinkMotionProps,
+	mobileMenuMotionProps
 } from '@/constants/animations'
 import { NAV_ITEMS } from '@/constants/navigation'
 import { useBodyLock } from '@/hooks/useBodyLock'
@@ -54,15 +52,15 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 	return (
 		<motion.div
 			className={styles.mobileMenu}
-			variants={mobileMenuVariants}
-			initial="hidden"
-			animate="visible"
-			exit="exit"
-			transition={mobileMenuTransition}
+			{...mobileMenuMotionProps}
 		>
 			<div className={styles.mobileMenuHeader}>
 				<div className={styles.logo}>
-					<LogoIcon className={styles.logoIcon} width={46} height={46} />
+					<LogoIcon
+						className={styles.logoIcon}
+						width={46}
+						height={46}
+					/>
 					<span className={styles.logoText}>DiveSea</span>
 				</div>
 				<button
@@ -81,10 +79,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 						href={`#${item.toLowerCase()}`}
 						className={styles.mobileNavLink}
 						onClick={onClose}
-						variants={mobileNavLinkVariants}
-						initial="hidden"
-						animate="visible"
-						transition={getMobileNavLinkTransition(index)}
+						{...getMobileNavLinkMotionProps(index)}
 					>
 						{item}
 					</motion.a>

@@ -5,7 +5,11 @@ import styles from './Footer.module.scss'
 function FooterLogo() {
 	return (
 		<div className={styles.logo}>
-			<LogoIcon className={styles.logoIcon} width={65} height={65} />
+			<LogoIcon
+				className={styles.logoIcon}
+				width={65}
+				height={65}
+			/>
 			<span className={styles.logoText}>DiveSea</span>
 		</div>
 	)
@@ -15,7 +19,11 @@ function FooterNav() {
 	return (
 		<nav className={styles.nav}>
 			{FOOTER_LINKS.map(link => (
-				<a key={link} href="#" className={styles.navLink}>
+				<a
+					key={link}
+					href="#"
+					className={styles.navLink}
+				>
 					{link}
 				</a>
 			))}

@@ -57,7 +57,10 @@ export default function NftCard({
 	return (
 		<div className={styles.card}>
 			<div className={styles.imageWrapper}>
-				<CardImage image={image} name={name} />
+				<CardImage
+					image={image}
+					name={name}
+				/>
 				<CardTimer endsAt={endsAt} />
 			</div>
 			<div className={styles.info}>

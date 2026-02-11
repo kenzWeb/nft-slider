@@ -59,14 +59,9 @@ export default function NftSlider() {
 
 	const {
 		tripleItems,
-		x,
-		controls,
-		dragConstraints,
-		dragElastic,
+		trackMotionProps,
 		handleNext,
-		handlePrev,
-		handleDragStart,
-		handleDragEnd
+		handlePrev
 	} = useSlider(items)
 
 	useEffect(() => {
@@ -82,13 +77,7 @@ export default function NftSlider() {
 				<div className={styles.sliderWrapper}>
 					<motion.div
 						className={styles.sliderTrack}
-						style={{ x }}
-						animate={controls}
-						drag="x"
-						dragConstraints={dragConstraints}
-						dragElastic={dragElastic}
-						onDragStart={handleDragStart}
-						onDragEnd={handleDragEnd}
+						{...trackMotionProps}
 					>
 						{tripleItems.map((item, index) => (
 							<NftCard
@@ -101,7 +90,10 @@ export default function NftSlider() {
 						))}
 					</motion.div>
 				</div>
-				<SliderNavigator onPrev={handlePrev} onNext={handleNext} />
+				<SliderNavigator
+					onPrev={handlePrev}
+					onNext={handleNext}
+				/>
 			</>
 		)
 	}

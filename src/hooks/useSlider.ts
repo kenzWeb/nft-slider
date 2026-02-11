@@ -1,7 +1,11 @@
 'use client'
 
 import { sliderSpringTransition } from '@/constants/animations'
-import { DRAG_ELASTIC, getBreakpointConfig, VELOCITY_THRESHOLD } from '@/constants/slider'
+import {
+	DRAG_ELASTIC,
+	getBreakpointConfig,
+	VELOCITY_THRESHOLD
+} from '@/constants/slider'
 import type { NftItem } from '@/types'
 import { type PanInfo, useAnimation, useMotionValue } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -138,18 +142,32 @@ export function useSlider(items: NftItem[]) {
 			setCurrentIndex(newIndex)
 			snapToIndex(newIndex, true)
 		},
-		[currentIndex, cardWidth, items.length, startOffset, step, controls, x, snapToIndex]
+		[
+			currentIndex,
+			cardWidth,
+			items.length,
+			startOffset,
+			step,
+			controls,
+			x,
+			snapToIndex
+		]
 	)
+
+	const trackMotionProps = {
+		style: { x },
+		animate: controls,
+		drag: 'x' as const,
+		dragConstraints: { left: -singleSetWidth * 3, right: 0 },
+		dragElastic: DRAG_ELASTIC,
+		onDragStart: handleDragStart,
+		onDragEnd: handleDragEnd
+	}
 
 	return {
 		tripleItems,
-		x,
-		controls,
-		dragConstraints: { left: -singleSetWidth * 3, right: 0 },
-		dragElastic: DRAG_ELASTIC,
+		trackMotionProps,
 		handleNext,
-		handlePrev,
-		handleDragStart,
-		handleDragEnd
+		handlePrev
 	}
 }
