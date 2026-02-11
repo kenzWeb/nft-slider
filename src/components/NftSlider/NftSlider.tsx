@@ -1,56 +1,13 @@
 'use client'
 
-import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
 import NftCard from '@/components/NftCard/NftCard'
 import { useNfts } from '@/hooks/useNfts'
 import { useSlider } from '@/hooks/useSlider'
 import * as m from 'motion/react-m'
-import { memo } from 'react'
 import styles from './NftSlider.module.scss'
-
-const SliderLoader = memo(function SliderLoader() {
-	return (
-		<div className={styles.loader}>
-			<div className={styles.spinner} />
-		</div>
-	)
-})
-
-const SliderError = memo(function SliderError({
-	message
-}: {
-	message: string
-}) {
-	return <p className={styles.error}>{message}</p>
-})
-
-const SliderNavigator = memo(function SliderNavigator({
-	onPrev,
-	onNext
-}: {
-	onPrev: () => void
-	onNext: () => void
-}) {
-	return (
-		<div className={styles.navigator}>
-			<button
-				className={styles.navBtn}
-				onClick={onPrev}
-				aria-label="Previous"
-			>
-				<ChevronLeftIcon />
-			</button>
-			<div className={styles.navDivider} />
-			<button
-				className={styles.navBtn}
-				onClick={onNext}
-				aria-label="Next"
-			>
-				<ChevronRightIcon />
-			</button>
-		</div>
-	)
-})
+import SliderError from './SliderError'
+import SliderLoader from './SliderLoader'
+import SliderNavigator from './SliderNavigator'
 
 export default function NftSlider() {
 	const { items, loading, error } = useNfts()
