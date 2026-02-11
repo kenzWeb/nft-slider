@@ -3,6 +3,7 @@
 import { EthereumIcon } from '@/components/icons'
 import { useCountdown } from '@/hooks/useCountdown'
 import Image from 'next/image'
+import { memo } from 'react'
 import styles from './NftCard.module.scss'
 
 interface NftCardProps {
@@ -14,15 +15,13 @@ interface NftCardProps {
 
 function CardImage({ image, name }: { image: string; name: string }) {
 	return (
-		<div className={styles.imageWrapper}>
-			<Image
-				src={image}
-				alt={name}
-				fill
-				sizes="253px"
-				className={styles.image}
-			/>
-		</div>
+		<Image
+			src={image}
+			alt={name}
+			fill
+			sizes="253px"
+			className={styles.image}
+		/>
 	)
 }
 
@@ -48,7 +47,7 @@ function CardBid({ value }: { value: number }) {
 	)
 }
 
-export default function NftCard({
+const NftCard = memo(function NftCard({
 	name,
 	image,
 	currentBid,
@@ -72,4 +71,6 @@ export default function NftCard({
 			</div>
 		</div>
 	)
-}
+})
+
+export default NftCard

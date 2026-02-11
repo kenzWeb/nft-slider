@@ -1,8 +1,9 @@
 import { LogoIcon } from '@/components/icons'
 import { FOOTER_LINKS } from '@/constants/navigation'
+import { memo } from 'react'
 import styles from './Footer.module.scss'
 
-function FooterLogo() {
+const FooterLogo = memo(function FooterLogo() {
 	return (
 		<div className={styles.logo}>
 			<LogoIcon
@@ -13,9 +14,9 @@ function FooterLogo() {
 			<span className={styles.logoText}>DiveSea</span>
 		</div>
 	)
-}
+})
 
-function FooterNav() {
+const FooterNav = memo(function FooterNav() {
 	return (
 		<nav className={styles.nav}>
 			{FOOTER_LINKS.map(link => (
@@ -29,9 +30,9 @@ function FooterNav() {
 			))}
 		</nav>
 	)
-}
+})
 
-function Copyright() {
+const Copyright = memo(function Copyright() {
 	return (
 		<p className={styles.copyright}>
 			<span className={styles.copyrightDesktop}>© 2023</span>
@@ -40,7 +41,7 @@ function Copyright() {
 			</span>
 		</p>
 	)
-}
+})
 
 export default function Footer() {
 	return (

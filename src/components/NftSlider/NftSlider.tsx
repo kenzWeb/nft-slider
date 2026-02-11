@@ -2,28 +2,25 @@
 
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
 import NftCard from '@/components/NftCard/NftCard'
+import { useNfts } from '@/hooks/useNfts'
 import { useSlider } from '@/hooks/useSlider'
-import { fetchNfts } from '@/store/nftSlice'
-import type { AppDispatch, RootState } from '@/store/store'
-import type { NftState } from '@/types'
 import { motion } from 'framer-motion'
-import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { memo } from 'react'
 import styles from './NftSlider.module.scss'
 
-function SliderLoader() {
+const SliderLoader = memo(function SliderLoader() {
 	return (
 		<div className={styles.loader}>
 			<div className={styles.spinner} />
 		</div>
 	)
-}
+})
 
-function SliderError({ message }: { message: string }) {
+const SliderError = memo(function SliderError({ message }: { message: string }) {
 	return <p className={styles.error}>{message}</p>
-}
+})
 
-function SliderNavigator({
+const SliderNavigator = memo(function SliderNavigator({
 	onPrev,
 	onNext
 }: {
@@ -49,24 +46,13 @@ function SliderNavigator({
 			</button>
 		</div>
 	)
-}
+})
 
 export default function NftSlider() {
-	const dispatch = useDispatch<AppDispatch>()
-	const { items, loading, error } = useSelector(
-		(state: RootState) => state.nft as NftState
-	)
+	const { items, loading, error } = useNfts()
 
-	const {
-		tripleItems,
-		trackMotionProps,
-		handleNext,
-		handlePrev
-	} = useSlider(items)
-
-	useEffect(() => {
-		dispatch(fetchNfts())
-	}, [dispatch])
+	const { tripleItems, trackMotionProps, handleNext, handlePrev } =
+		useSlider(items)
 
 	const renderContent = () => {
 		if (loading) return <SliderLoader />

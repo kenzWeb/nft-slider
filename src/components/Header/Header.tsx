@@ -9,10 +9,10 @@ import { NAV_ITEMS } from '@/constants/navigation'
 import { useBodyLock } from '@/hooks/useBodyLock'
 import { useScrolled } from '@/hooks/useScrolled'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import styles from './Header.module.scss'
 
-function DesktopNav() {
+const DesktopNav = memo(function DesktopNav() {
 	return (
 		<nav className={styles.nav}>
 			{NAV_ITEMS.map(item => (
@@ -26,9 +26,9 @@ function DesktopNav() {
 			))}
 		</nav>
 	)
-}
+})
 
-function BurgerButton({
+const BurgerButton = memo(function BurgerButton({
 	open,
 	onClick
 }: {
@@ -46,7 +46,7 @@ function BurgerButton({
 			<span className={`${styles.burgerLine} ${open ? styles.open : ''}`} />
 		</button>
 	)
-}
+})
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
 	return (

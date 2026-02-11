@@ -8,7 +8,7 @@ import {
 } from '@/constants/slider'
 import type { NftItem } from '@/types'
 import { type PanInfo, useAnimation, useMotionValue } from 'framer-motion'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 interface SliderDimensions {
 	cardWidth: number
@@ -31,7 +31,10 @@ export function useSlider(items: NftItem[]) {
 	const step = cardWidth + gap
 	const singleSetWidth = items.length * step
 	const startOffset = singleSetWidth
-	const tripleItems = items.length > 0 ? [...items, ...items, ...items] : []
+	const tripleItems = useMemo(
+		() => (items.length > 0 ? [...items, ...items, ...items] : []),
+		[items]
+	)
 
 	useEffect(() => {
 		const update = () => {
@@ -120,38 +123,21 @@ export function useSlider(items: NftItem[]) {
 			if (newIndex < 0) {
 				newIndex = items.length - 1
 				setCurrentIndex(newIndex)
-				const jumpX = -(startOffset + newIndex * step)
-				const shift = offset.x > 0 ? -step : 0
-				controls.set({ x: jumpX + shift })
-				x.set(jumpX + shift)
-				requestAnimationFrame(() => snapToIndex(newIndex, true))
+				jumpAndSnap(newIndex, offset.x > 0 ? -1 : 0)
 				return
 			}
 
 			if (newIndex >= items.length) {
 				newIndex = 0
 				setCurrentIndex(newIndex)
-				const jumpX = -(startOffset + newIndex * step)
-				const shift = offset.x < 0 ? step : 0
-				controls.set({ x: jumpX + shift })
-				x.set(jumpX + shift)
-				requestAnimationFrame(() => snapToIndex(newIndex, true))
+				jumpAndSnap(newIndex, offset.x < 0 ? 1 : 0)
 				return
 			}
 
 			setCurrentIndex(newIndex)
 			snapToIndex(newIndex, true)
 		},
-		[
-			currentIndex,
-			cardWidth,
-			items.length,
-			startOffset,
-			step,
-			controls,
-			x,
-			snapToIndex
-		]
+		[currentIndex, cardWidth, items.length, jumpAndSnap, snapToIndex]
 	)
 
 	const trackMotionProps = {
