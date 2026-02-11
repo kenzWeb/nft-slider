@@ -1,0 +1,10 @@
+.page {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+
+	@media (min-width: 2560px) {
+		transform: scale(var(--scale));
+		transform-origin: top center;
+	}
+}

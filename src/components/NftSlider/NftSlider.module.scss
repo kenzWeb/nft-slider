@@ -1,0 +1,151 @@
+.section {
+	position: relative;
+	background: #f1f1f1;
+	padding: 94px 0 134px;
+	overflow: hidden;
+	margin-top: 145px;
+
+	@media (max-width: 1440px) {
+		margin-top: 145px;
+		padding: 94px 0 134px;
+	}
+
+	@media (max-width: 1024px) {
+		margin-top: 104px;
+		padding: 50px 0 98px;
+	}
+
+	@media (max-width: 375px) {
+		margin-top: 106px;
+		padding: 50px 0 98px;
+	}
+}
+
+.title {
+	font-family: 'Poppins', sans-serif;
+	font-weight: 600;
+	font-size: 46px;
+	line-height: 48px;
+	color: #c5c5c5;
+	text-align: center;
+	margin-bottom: 94px;
+
+	@media (max-width: 1024px) {
+		font-size: 32px;
+		line-height: 36px;
+		margin-bottom: 36px;
+	}
+
+	@media (max-width: 375px) {
+		font-size: 30px;
+		line-height: 30px;
+		margin-bottom: 30px;
+	}
+}
+
+.sliderWrapper {
+	overflow: visible;
+	width: 100%;
+	cursor: grab;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.sliderTrack {
+	display: flex;
+	gap: 40px;
+	padding: 20px 0;
+	will-change: transform;
+
+	@media (max-width: 1024px) {
+		gap: 32px;
+	}
+}
+
+.navigator {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 30px;
+	margin: 0 auto;
+	margin-top: 60px;
+	background: #fcfcfd;
+	border-radius: 17px;
+	padding: 20px;
+	box-shadow: 0 43px 34px 0 rgba(15, 15, 15, 0.12);
+	width: fit-content;
+
+	@media (max-width: 1024px) {
+		gap: 22px;
+		padding: 15px;
+		border-radius: 13px;
+		box-shadow: 0 32px 26px 0 rgba(15, 15, 15, 0.12);
+		margin-top: 40px;
+	}
+}
+
+.navBtn {
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #141416;
+	transition: opacity 0.2s ease;
+
+	@media (max-width: 1024px) {
+		width: 18px;
+		height: 18px;
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	&:hover {
+		opacity: 0.6;
+	}
+}
+
+.navDivider {
+	width: 2px;
+	height: 24px;
+	background: #e6e8ec;
+	border-radius: 2px;
+
+	@media (max-width: 1024px) {
+		height: 18px;
+	}
+}
+
+.loader {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 400px;
+}
+
+.spinner {
+	width: 48px;
+	height: 48px;
+	border: 3px solid #e6e8ec;
+	border-top-color: #141416;
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.error {
+	text-align: center;
+	color: #e74c3c;
+	font-size: 16px;
+	padding: 40px;
+}

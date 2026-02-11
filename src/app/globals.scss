@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@500&display=swap');
+
+$color-bg: #f9f9f9;
+$color-bg-section: #f1f1f1;
+$color-dark: #141416;
+$color-text-gray: #606060;
+$color-text-light: #c5c5c5;
+$color-text-muted: #94a3b8;
+$color-footer-text: #b9b9b9;
+$color-copyright: #999;
+$color-white: #ffffff;
+$color-card-bg: #ffffff;
+$color-navigator-bg: #fcfcfd;
+$color-divider: #e6e8ec;
+
+$font-poppins: 'Poppins', sans-serif;
+$font-inter: 'Inter', sans-serif;
+
+$breakpoint-mobile: 375px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1440px;
+$breakpoint-wide: 1920px;
+
+:root {
+	--scale: 1;
+}
+
+@media (min-width: 2560px) {
+	:root {
+		--scale: calc(100vw / 1920);
+	}
+}
+
+* {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+
+html {
+	font-size: 16px;
+}
+
+body {
+	font-family: $font-poppins;
+	background-color: $color-bg;
+	color: $color-dark;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+ul {
+	list-style: none;
+}
+
+button {
+	border: none;
+	background: none;
+	cursor: pointer;
+	font-family: inherit;
+}
