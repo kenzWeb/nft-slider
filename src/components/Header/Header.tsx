@@ -8,7 +8,8 @@ import {
 import { NAV_ITEMS } from '@/constants/navigation'
 import { useBodyLock } from '@/hooks/useBodyLock'
 import { useScrolled } from '@/hooks/useScrolled'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { memo, useState } from 'react'
 import styles from './Header.module.scss'
 
@@ -50,7 +51,7 @@ const BurgerButton = memo(function BurgerButton({
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
 	return (
-		<motion.div
+		<m.div
 			className={styles.mobileMenu}
 			{...mobileMenuMotionProps}
 		>
@@ -74,7 +75,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 			<div className={styles.mobileMenuDivider} />
 			<nav className={styles.mobileNav}>
 				{NAV_ITEMS.map((item, index) => (
-					<motion.a
+					<m.a
 						key={item}
 						href={`#${item.toLowerCase()}`}
 						className={styles.mobileNavLink}
@@ -82,10 +83,10 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 						{...getMobileNavLinkMotionProps(index)}
 					>
 						{item}
-					</motion.a>
+					</m.a>
 				))}
 			</nav>
-		</motion.div>
+		</m.div>
 	)
 }
 

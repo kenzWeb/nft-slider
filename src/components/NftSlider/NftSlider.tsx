@@ -4,7 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons'
 import NftCard from '@/components/NftCard/NftCard'
 import { useNfts } from '@/hooks/useNfts'
 import { useSlider } from '@/hooks/useSlider'
-import { motion } from 'framer-motion'
+import * as m from 'motion/react-m'
 import { memo } from 'react'
 import styles from './NftSlider.module.scss'
 
@@ -65,7 +65,7 @@ export default function NftSlider() {
 			{!loading && !error && items.length > 0 && (
 				<>
 					<div className={styles.sliderWrapper}>
-						<motion.div
+						<m.div
 							className={styles.sliderTrack}
 							{...trackMotionProps}
 						>
@@ -78,7 +78,7 @@ export default function NftSlider() {
 									endsAt={item.endsAt}
 								/>
 							))}
-						</motion.div>
+						</m.div>
 					</div>
 					<SliderNavigator
 						onPrev={handlePrev}

@@ -1,3 +1,4 @@
+import MotionProvider from '@/lib/MotionProvider'
 import StoreProvider from '@/store/provider'
 import type { Metadata } from 'next'
 import './globals.scss'
@@ -15,7 +16,9 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body>
-				<StoreProvider>{children}</StoreProvider>
+				<StoreProvider>
+					<MotionProvider>{children}</MotionProvider>
+				</StoreProvider>
 			</body>
 		</html>
 	)

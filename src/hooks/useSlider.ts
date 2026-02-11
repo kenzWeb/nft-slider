@@ -7,7 +7,7 @@ import {
 	VELOCITY_THRESHOLD
 } from '@/constants/slider'
 import type { NftItem } from '@/types'
-import { type PanInfo, useAnimation, useMotionValue } from 'framer-motion'
+import { type PanInfo, useAnimation, useMotionValue } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 type DragAxis = 'x'
