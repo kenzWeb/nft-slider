@@ -1,7 +1,7 @@
 const mobileMenuVariants = {
-	hidden: { transform: 'translateY(-100%)' },
-	visible: { transform: 'translateY(0%)' },
-	exit: { transform: 'translateY(-100%)' }
+	hidden: { y: '-100%' },
+	visible: { y: 0 },
+	exit: { y: '-100%' }
 }
 
 const mobileMenuTransition = {
@@ -10,8 +10,8 @@ const mobileMenuTransition = {
 }
 
 const mobileNavLinkVariants = {
-	hidden: { opacity: 0, transform: 'translateY(20px)' },
-	visible: { opacity: 1, transform: 'translateY(0px)' }
+	hidden: { opacity: 0, y: 20 },
+	visible: { opacity: 1, y: 0 }
 }
 
 const getMobileNavLinkTransition = (index: number) => ({
