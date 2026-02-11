@@ -23,8 +23,8 @@ Adaptive NFT marketplace page with infinite slider built from Figma design.
 ## Run Locally
 
 ```bash
-bun install
-bun dev
+npm install
+npm run dev
 ```
 
 App available at http://localhost:3000
@@ -32,8 +32,8 @@ App available at http://localhost:3000
 ## Build
 
 ```bash
-bun run build
-bun start
+npm run build
+npm start
 ```
 
 ## Docker
